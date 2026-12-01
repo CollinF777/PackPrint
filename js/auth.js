@@ -1,11 +1,5 @@
 function login() {
-    if (!emailValidator()) {
-        return false;
-    }
-    alert("Login successful!");
-    window.location.href="dashboard.html";
-    // This is just to prevent the form from actually submitting for now
-    return false;
+    return emailValidator();
 }
 
 function createAccount() {
@@ -20,7 +14,5 @@ function createAccount() {
         alert("Passwords do not match!");
         return false;
     }
-    alert("Account created successfully!");
-    window.location.href="index.html";
-    return false;
+    return true;
 }

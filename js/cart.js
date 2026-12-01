@@ -5,8 +5,8 @@ function showCart() {
     let subtotal = 0;
 
     if (cart.length === 0) {
-        container.innerHTML = '<p>Your cart is empty. <a href="products.html">Browse products</a> to add something.</p>';
-        checkoutLink.href = "products.html";
+        container.innerHTML = '<p>Your cart is empty. <a href="products.php">Browse products</a> to add something.</p>';
+        checkoutLink.href = "products.php";
         checkoutLink.textContent = "Browse products →";
     } 
     else {

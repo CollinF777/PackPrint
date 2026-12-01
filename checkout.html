@@ -17,11 +17,11 @@
             </a>
             <nav id="primary-nav" class="primary-nav">
                 <a href="index.html">Home</a>
-                <a href="products.html">Products</a>
+                <a href="products.php">Products</a>
                 <a href="suppliers.html">Suppliers</a>
-                <a href="orders.html">Orders</a>
+                <a href="orders.php">Orders</a>
                 <a class="nav-cart" href="cart.html">Cart <span id="cart-count" class="count">0</span></a>
-                <a class="button button-small" href="account.html">My Account</a>
+                <a class="button button-small" href="account.php">My Account</a>
             </nav>
         </div>
     </header>
@@ -32,7 +32,9 @@
             <p>This is a demonstration form only. Do not enter real payment information.</p>
         </div>
         <div class="cart-layout">
-            <form id="checkout-form" class="panel form-panel" onsubmit="return placeOrder();">
+            <form id="checkout-form" class="panel form-panel" method="post" action="placeOrder.php" onsubmit="return placeOrder();">
+                <!-- Added this so we can send the cart data to the server -->
+                <input type="hidden" name="cart" id="cart-data" value="" />
                 <div class="form-grid">
                     <label>
                         Business name
@@ -60,7 +62,7 @@
                     </label>
                     <label>
                         ZIP / postal code
-                        <input name="zip" required="required" />
+                        <input name="zip" type="text" minlength="4" required="required" />
                     </label>
                     <label class="full-field">
                         Order notes

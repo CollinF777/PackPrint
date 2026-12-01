@@ -55,7 +55,7 @@ function filterProducts() {
     }
 }
 
-// Links like  products.html#shipping should open with that category picked
+// Links like  products.php#shipping should open with that category picked
 function loadCategoryFromLink() {
     const category = window.location.hash.replace("#","");
     if (category === "shipping" || category === "labels" || category === "print") {
