@@ -36,6 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($password !== $confirmPassword) {
         die("Passwords do not match." . $back);
     }
+    if (count(explode(" ", $contactName)) < 2) {
+        die("Contact name must include a first and last name." . $back);
+    }
     
     // check if theres already an existing account under this email
     $stmt = mysqli_prepare($dbc, "SELECT id FROM pp_users WHERE email = ?");
