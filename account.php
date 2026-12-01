@@ -11,8 +11,9 @@ if (!isset($_SESSION['user_id'])) {
 require 'dbConnect.php';
 
 $user_id = $_SESSION['user_id'];
-$result = mysqli_query($dbc, "SELECT u.business_name, u.contact_name, COUNT(DISTINCT oi.order_id) as order_count, COUNT(DISTINCT oi.supplier_id) as supplier_count, SUM(oi.unit_price) as total_spent
-FROM pp_users u JOIN pp_orders o on u.id = o.user_id JOIN pp_order_items oi on o.id = oi.order_id
+$result = mysqli_query($dbc, 
+"SELECT u.business_name, u.contact_name, COUNT(DISTINCT oi.order_id) as order_count, COUNT(DISTINCT oi.supplier_id) as supplier_count, COALESCE(SUM(oi.unit_price), 0) as total_spent
+FROM pp_users u LEFT JOIN pp_orders o on u.id = o.user_id LEFT JOIN pp_order_items oi on o.id = oi.order_id
 WHERE u.id = $user_id
 GROUP BY u.id, u.business_name, u.contact_name");
 
@@ -77,7 +78,7 @@ $lastName = explode(' ', $user_data['contact_name'])[1];
                         <span>Past suppliers</span>
                     </div>
                     <div>
-                        <strong>$<?php print $user_data['total_spent']; ?></strong>
+                        <strong>$<?php print number_format($user_data['total_spent'], 2); ?></strong>
                         <span>Total spent</span>
                     </div>
                 </div>
