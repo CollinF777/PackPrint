@@ -1,3 +1,33 @@
+<?php
+
+session_start();
+
+// if you arent logged in then it sends you back to the login page
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+}
+
+require 'dbConnect.php';
+
+$user_id = $_SESSION['user_id'];
+$result = mysqli_query($dbc, "SELECT u.business_name, u.contact_name, COUNT(DISTINCT oi.order_id) as order_count, COUNT(DISTINCT oi.supplier_id) as supplier_count, SUM(oi.unit_price) as total_spent
+FROM pp_users u JOIN pp_orders o on u.id = o.user_id JOIN pp_order_items oi on o.id = oi.order_id
+WHERE u.id = $user_id
+GROUP BY u.id, u.business_name, u.contact_name");
+
+if (!$result) {
+    die("SQL Error: " . mysqli_error($dbc));
+}
+
+$user_data = mysqli_fetch_assoc($result);
+
+// explode is just phps split function so this splits the name on a space
+$firstName = explode(' ', $user_data['contact_name'])[0];
+$lastName = explode(' ', $user_data['contact_name'])[1];
+
+?>
+
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
@@ -17,11 +47,11 @@
             </a>
             <nav id="primary-nav" class="primary-nav">
                 <a href="dashboard.html">Home</a>
-                <a href="products.html">Products</a>
+                <a href="products.php">Products</a>
                 <a href="suppliers.html">Suppliers</a>
-                <a href="orders.html">Orders</a>
+                <a href="orders.php">Orders</a>
                 <a class="nav-cart" href="cart.html">Cart <span id="cart-count" class="count">0</span></a>
-                <a class="button button-small active-button" href="account.html">My Account</a>
+                <a class="button button-small active-button" href="account.php">My Account</a>
             </nav>
         </div>
     </header>
@@ -33,28 +63,28 @@
         </div>
         <div class="account-grid">
             <section class="panel account-welcome">
-                <div class="avatar">CF</div>
-                <p class="eyebrow">SAMPLE ACCOUNT</p>
-                <h2>Welcome back, business buyer.</h2>
+                <div class="avatar"><?php print $firstName[0] . $lastName[0]; ?></div>
+                <p class="eyebrow"><?php print $user_data['business_name']; ?></p>
+                <h2>Welcome back, <?php print $firstName; ?>.</h2>
                 <p>Manage company details, review purchasing activity, and get help with an order.</p>
                 <div class="account-stats">
                     <div>
-                        <strong>3</strong>
-                        <span>Sample orders</span>
+                        <strong><?php print $user_data['order_count']; ?></strong>
+                        <span>Orders</span>
                     </div>
                     <div>
-                        <strong>2</strong>
-                        <span>Supplier links</span>
+                        <strong><?php print $user_data['supplier_count']; ?></strong>
+                        <span>Past suppliers</span>
                     </div>
                     <div>
-                        <strong>4</strong>
-                        <span>Saved items</span>
+                        <strong>$<?php print $user_data['total_spent']; ?></strong>
+                        <span>Total spent</span>
                     </div>
                 </div>
-                <a class="button" href="orders.html">View orders →</a>
+                <a class="button" href="orders.php">View orders →</a>
                 <br />
                 <br />
-                <a class="button" href="index.html" onclick="return logout();">Logout</a>
+                <a class="button" href="logout.php" onclick="return logout();">Logout</a>
             </section>
             <section class="panel form-panel">
                 <h2>Contact the PackPrint team</h2>
