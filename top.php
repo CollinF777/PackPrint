@@ -13,6 +13,21 @@ print "<!DOCTYPE html>
     <link rel='stylesheet' href='css/global.css' />
     <link rel='stylesheet' href='css/auth.css' />
     <style>
+        html {
+            background: #202020;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container {
+            flex: 1;
+        }
+            
         /* spacing and links for the messages inside the card */
         .login-heading {
             line-height: 1.6;
