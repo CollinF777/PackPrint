@@ -38,7 +38,7 @@ $result = mysqli_query($dbc,
 <body>
     <header class="site-header">
         <div class="container nav-wrap">
-            <a class="brand" href="index.html">
+            <a class="brand" href="dashboard.html">
                 <span class="brand-mark">P</span>
                 <span>Pack<span class="brand-accent">Print</span></span>
             </a>

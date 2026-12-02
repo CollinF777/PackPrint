@@ -16,7 +16,7 @@ $userId = (int) $_SESSION['user_id'];
 $statusLabels = [
     'received' => ['label' => 'Received', 'class' =>'status-pending'] ,
     'in_production' => ['label' => 'In production', 'class' => 'status-live'],
-    'awaiting-dispatch' => ['label' => 'Awaiting dispatch', 'class' => 'status-pending'],
+    'awaiting_dispatch' => ['label' => 'Awaiting dispatch', 'class' => 'status-pending'],
     'delivered' => ['label' => 'Delivered', 'class' => 'status-complete'],
 ];
 

@@ -115,7 +115,7 @@
     cursor: pointer;
 }
 
-.quantity-control buttom:hover {
+.quantity-control button:hover {
     background: var(--soft-yellow);
 }
 
