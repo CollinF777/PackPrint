@@ -10,18 +10,27 @@ if (!isset($_SESSION['user_id'])) {
 
 require 'dbConnect.php';
 
-$user_id = $_SESSION['user_id'];
-$result = mysqli_query($dbc, 
+$userId = $_SESSION['user_id'];
+$stmt = mysqli_prepare($dbc, 
 "SELECT u.business_name, u.contact_name, COUNT(DISTINCT oi.order_id) as order_count, COUNT(DISTINCT oi.supplier_id) as supplier_count, COALESCE(SUM(oi.unit_price), 0) as total_spent
 FROM pp_users u LEFT JOIN pp_orders o on u.id = o.user_id LEFT JOIN pp_order_items oi on o.id = oi.order_id
-WHERE u.id = $user_id
+WHERE u.id = ?
 GROUP BY u.id, u.business_name, u.contact_name");
 
+if (!$stmt) {
+    die("SQL Prepare Error: " . htmlspecialchars(mysqli_error($dbc)));
+}
+
+mysqli_stmt_bind_param($stmt, "i", $userId);
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
 if (!$result) {
-    die("SQL Error: " . mysqli_error($dbc));
+    die("SQL Get Result Error: " . htmlspecialchars(mysqli_stmt_error($stmt)));
 }
 
 $user_data = mysqli_fetch_assoc($result);
+mysqli_stmt_close($stmt);
 
 // explode is just phps split function so this splits the name on a space
 $firstName = explode(' ', $user_data['contact_name'])[0];
