@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Brand colors carried from original global.css */
+@theme {
+  --color-ink: #202020;
+  --color-paper: #f7f7f4;
+  --color-red: #e31b23;
+  --color-line: #e5e3dd;
+  --color-muted: #686868;
+  --color-yellow: #ffb900;
+  --color-soft-yellow: #fff3c7;
+  --color-soft-red: #fff0ef;
+  --color-green: #1d7548;
+  --shadow-card: 0 12px 35px rgba(32, 32, 32, 0.08);
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  background: white;
+  line-height: 1.55;
+}
+
+/* Visible keyboard focus on anything thats interact (same as original) */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #3267d5;
+  outline-offset: 3px;
+}
+
+/* Reusable component pieces so we dont need to repeat long lists 5 bajilion times (theres going to be a lot of comments cuz im learning tailwind here */
+@layer components {
+  /*
+  mx-auto:
+    m - margin
+    x - horizontal
+    auto - automatically center the element horizontally
+  w-full - fills 100% width
+  max-w-[1120px] - sets the max width to a custom value of 1120 pixels which prevents content from becoming too wide
+  px-5 - adds horizontal padding of 1.25rem (20px)
+  */
+  .container-page { @apply mx-auto w-full max-w-[1120px] px-5; }
+
+  /*
+  mb-2 - adds bottom margin of 0.5rem (8px)
+  text-xs - sets the font size to 0.75rem (12px)
+  font-bold - makes the text bold
+  tracking-widest - controls the letter spacing with tracking and then widest increases the space between characters
+  text-red - sets the text color to red
+  */
+  .eyebrow { @apply mb-2 text-xs font-bold tracking-widest text-red; }
+
+  /*
+  i'm not going to repeat the same comments so ill just do new stuff
+  text-[clamp(2.4rem,5vw,4.2rem)] - sets the font size using clamp for responsive sizing which means the min is 2.4rem, the pref is 5vw (5% of the viewport width) and the max is 4.2rem
+  leading-[1.02] - makes the font size 1.02 times bigger
+  tracking-[-0.05em] - controls the letter spacing with it shrinking to 0.05em relative to the current font size
+  */
+  .h1 { @apply mb-5 max-w-[700px] text-[clamp(2.4rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.05em]; }
+  .h2 { @apply text-[clamp(1.6rem,3vw,2.2rem)] font-bold leading-[1.12] tracking-[-0.035em]; }
+
+  /*
+  inline-flex - makes the element an inline flex container, the flex lets you put multiple items in it while the inline means it can sit with other inline content
+  items-center - aligns the item in the venter of the flex container
+  justify-center - centers the items horizontally
+  gap-2 - adds a 8px of spacing between items
+  rounded-lg - gives the button rounded corners and lg gives it a large border radius
+  */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red px-5 py-3 font-bold text-white hover:bg-red/90 disabled:opacity-60 cursor-pointer; }
+  .btn-dark { @apply bg-ink hover:bg-ink/90; }
+  .btn-small { @apply px-3.5 py-2 text-sm; }
+  .btn-full { @apply w-full; }
+
+  /* underline-offset just moves the underline 4px away from the text for some breathing room */
+  .text-link { @apply font-bold underline-offset-4 hover:underline; }
+
+  .field { @apply w-full rounded-lg border border-[#d8d6cf] bg-white px-3 py-3 text-ink; }
+
+  .panel { @apply rounded-2xl border border-line bg-white p-6 shadow-card; }
+
+  /* pill - a small rounded label with a soft yellow background */
+  .pill { @apply rounded-full bg-soft-yellow px-2.5 py-0.5 text-xs font-bold; }
+
+  /* Status badges used in tables */
+  .status { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
+  /* /10 just makes it 10% opacity */
+  .status-live { @apply bg-green/10 text-green; }
+  .status-pending { @apply bg-soft-yellow text-[#8a5b00]; }
+
+  .notice { @apply mt-8 rounded-xl border border-line bg-paper p-4 text-sm text-muted; }
+
+  /* border collapse - removes the spacing between table cells and merges their borders */
+  .table-base { @apply w-full border-collapse text-left text-sm; }
+  .table-base th { @apply border-b border-line px-3 py-2 font-bold text-muted; }
+  .table-base td { @apply border-b border-line px-3 py-3 align-top; }
+
+  .form-message { @apply mt-3 min-h-6 text-sm font-bold; }
 }
