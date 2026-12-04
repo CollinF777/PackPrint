@@ -9,7 +9,7 @@ export async function GET() {
     // fetch all products from the database, including their supplier names
     const rows = await prisma.product.findMany({
         include: { supplier: { select: { name: true } } },
-        orderBy: { name: "asc" },
+        orderBy: { id: "asc" },
     });
 
     // map the database rows to the product format expected by the client
@@ -26,5 +26,5 @@ export async function GET() {
         supplier: p.supplier.name,
     }));
 
-    return ok(products);
+    return ok({ products });
 }

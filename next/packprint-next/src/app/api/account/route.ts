@@ -22,7 +22,7 @@ export async function GET(req: Request) {
         stats: {
             orderCount: totals._count,
             supplierCount: supplierGroups.length,
-            totalSpend: Number(totals._sum.total ?? 0),
+            totalSpent: Number(totals._sum.total ?? 0),
         }
     })
 }
