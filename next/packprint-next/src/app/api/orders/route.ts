@@ -24,6 +24,7 @@ export async function GET(req: Request) {
             id: o.id,
             createdAt: o.createdAt,
             total: Number(o.total),
+            status: o.status,
             // distinct supplier names 
             suppliers: [...new Set(o.items.map((i) => i.supplier.name))],
             items: o.items.map((i) => ({ name: i.productName, quantity: i.quantity })),
