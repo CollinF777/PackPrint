@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./legacy.css";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageShell from "@/components/PageShell";
 
 export const metadata: Metadata = {
   title: "PackPrint - Printing & packaging for business",
@@ -15,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <Providers>
           <Header />
-          <main className="container-page flex-1 py-10">{children}</main>
+          <PageShell>{children}</PageShell>
           <Footer />
         </Providers>
       </body>
