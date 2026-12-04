@@ -1,5 +1,5 @@
 // the eyebrow and big heading plus intro text at the top of most pages
-export default function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
+export default function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
     return (
         <div className="mb-8">
             <p className="eyebrow">{eyebrow}</p>
