@@ -11,11 +11,15 @@ export async function POST(req: Request) {
     // we actually have to select the hash here so this is the one time we do it
     const found = await prisma.user.findUnique({
         where: { email: data.email },
-        select: { ...publicUserSelect, passwordHash: true },
+        select: { ...publicUserSelect, passwordHash: true, isActive: true },
     });
 
     if (!found || !(await verifyPassword(data.password, found.passwordHash))) {
         return fail("Invalid email or password", 401);
+    }
+
+    if (!found.isActive) {
+        return fail("This account has been deactivated. Please contact an admin.", 403);
     }
 
     // reply with only public fields
