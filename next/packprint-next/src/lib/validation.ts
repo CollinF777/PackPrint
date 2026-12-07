@@ -38,3 +38,11 @@ export const orderSchema = z.object({
 
 // make a new type OrderInput based on the orderSchema
 export type OrderInput = z.infer<typeof orderSchema>;
+
+// for when admin changes a user's role or activates/deactivates them
+export const updateUserSchema = z.object({
+    userId: z.number().int().positive(),
+    role: z.enum(["buyer", "admin"]).optional(),
+    isActive: z.boolean().optional()
+})
+.refine((d) => d.role !== undefined || d.isActive !== undefined, { message: "Nothing to update." });
