@@ -40,7 +40,7 @@ async function main() {
     } else {
         await prisma.user.upsert({
             where: { email: email.toLowerCase() },
-            update: { role: "admin" }, // this make sure the account stays as an admin if seed is run again
+            update: { role: "admin", isActive: true }, // this make sure the account stays as an admin if seed is run again
             create: {
                 email: email.toLowerCase(),
                 businessName: "PackPrint",
