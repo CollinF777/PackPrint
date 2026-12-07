@@ -59,13 +59,13 @@ export async function getAuthUser(req: Request) {
     const id = await userIdFromRequest(req);
     if (!id) return null;
     // select makes it only return the fields we are okay with sharing
-    return prisma.user.findUnique({ where: { id }, select: publicUserSelect });
+    return prisma.user.findUnique({ where: { id }, select: { ...publicUserSelect, isActive: true } });
 }
 
 // used inside routes to require a logged in user
 export async function requireUser(req: Request) {
     const user = await getAuthUser(req);
-    if (!user) return { user: null, error: fail("Please log in to continue.", 401) } as const;
+    if (!user || !user.isActive ) return { user: null, error: fail("Please log in to continue.", 401) } as const;
     return { user, error: null } as const;
 }
 
