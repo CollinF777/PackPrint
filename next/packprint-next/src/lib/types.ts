@@ -43,3 +43,5 @@ export const statusLabels: Record<OrderRow["status"], { label: string; className
   awaiting_dispatch: { label: "Awaiting dispatch", className: "status-pending" },
   delivered: { label: "Delivered", className: "status-live" },
 };
+
+export type AdminUser = User & { createdAt: string; orderCount: number; isActive: boolean };
