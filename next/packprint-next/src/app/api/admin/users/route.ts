@@ -24,12 +24,11 @@ export async function GET(req: Request) {
             role: true,
             isActive: true,
             createdAt: true,
-            _count: { select: { orders: true } } // how many orders the user has placed
         },
     });
 
     return ok({
-        users: rows.map(({ _count, ...u }) => ({ ...u, orderCount: _count.orders })),
+        users: rows,
     });
 }
 
