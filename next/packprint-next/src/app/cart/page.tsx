@@ -39,18 +39,49 @@ export default function CartPage() {
                     <p className="text-sm text-muted">{money(item.price)} each</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    {/* Quantity controls: minus, current number, plus */}
-                    <button className="btn btn-small btn-dark" aria-label={`Decrease quantity of ${item.name}`} onClick={() => setQuantity(item.sku, item.quantity - 1)}>
+                    {/* Decrease quantity */}
+                    <button
+                      className="btn btn-small btn-dark"
+                      aria-label={`Decrease quantity of ${item.name}`}
+                      onClick={() => setQuantity(item.sku, item.quantity - 1)}
+                    >
                       −
                     </button>
-                    <span className="w-8 text-center font-bold" aria-live="polite">
-                      {item.quantity}
-                    </span>
-                    <button className="btn btn-small btn-dark" aria-label={`Increase quantity of ${item.name}`} onClick={() => setQuantity(item.sku, item.quantity + 1)}>
+
+                    {/* Editable quantity */}
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={item.quantity}
+                      aria-label={`Quantity of ${item.name}`}
+                      className="w-16 rounded-lg border border-line bg-white px-2 py-2 text-center font-bold"
+                      onChange={(e) => {
+                        const quantity = Number(e.target.value);
+
+                        if (Number.isInteger(quantity) && quantity >= 1) {
+                          setQuantity(item.sku, quantity);
+                        }
+                      }}
+                    />
+
+                    {/* Increase quantity */}
+                    <button
+                      className="btn btn-small btn-dark"
+                      aria-label={`Increase quantity of ${item.name}`}
+                      onClick={() => setQuantity(item.sku, item.quantity + 1)}
+                    >
                       +
                     </button>
-                    <strong className="w-24 text-right">{money(item.price * item.quantity)}</strong>
-                    <button className="text-sm text-muted underline" onClick={() => remove(item.sku)}>
+
+                    <strong className="w-24 text-right">
+                      {money(item.price * item.quantity)}
+                    </strong>
+
+                    <button
+                      className="text-sm text-muted underline"
+                      onClick={() => remove(item.sku)}
+                    >
                       Remove
                     </button>
                   </div>
