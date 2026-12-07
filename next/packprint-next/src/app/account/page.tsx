@@ -50,6 +50,89 @@ function ContactForm() {
   );
 }
 
+// deactivate my account section with confirmation popup
+function DeactivateAccount() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  // Let the Escape key close the popup (unless we're in the middle of saving).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !busy) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, busy]);
+
+  async function confirmDeactivate() {
+    setBusy(true);
+    setError("");
+    try {
+      await api("/api/account/deactivate", { method: "POST", body: {} });
+      logout(); // clear the saved login
+      router.push("/");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not deactivate the account.");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="panel max-w-2xl border-red/40">
+      <h2 className="mb-1 text-xl font-bold">Deactivate account</h2>
+
+      {user?.role === "admin" ? (
+        // Admins are blocked (the server enforces this too).
+        <p className="text-muted">Admin accounts can&apos;t be deactivated here. Ask another admin to remove your admin access first.</p>
+      ) : (
+        <>
+          <p className="mb-4 text-muted">You&apos;ll be logged out and won&apos;t be able to log in again. Your order history is kept.</p>
+          <button className="btn btn-dark" onClick={() => setOpen(true)}>
+            Deactivate my account
+          </button>
+        </>
+      )}
+
+      {/* The warning popup */}
+      {open && (
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-ink/60 p-4"
+          onClick={() => !busy && setOpen(false)} // clicking the dark background cancels
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deactivate-title"
+            className="panel w-full max-w-md"
+            onClick={(e) => e.stopPropagation()} // clicks inside the box shouldn't cancel
+          >
+            <h3 id="deactivate-title" className="mb-2 text-xl font-bold">
+              Deactivate your account?
+            </h3>
+            <p className="mb-2">This will log you out immediately, and you won&apos;t be able to log in again.</p>
+            <p className="mb-4 text-sm text-muted">Your orders are kept. To get your account back, you&apos;d have to ask an administrator to reactivate it.</p>
+            <div className="flex flex-wrap justify-end gap-3">
+              <button className="btn btn-small btn-dark" autoFocus disabled={busy} onClick={() => setOpen(false)}>
+                Cancel
+              </button>
+              <button className="btn btn-small" disabled={busy} onClick={confirmDeactivate}>
+                {busy ? "Deactivating…" : "Yes, deactivate"}
+              </button>
+            </div>
+            <p className="form-message text-red" role="alert">
+              {error}
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 function AccountPanel() {
   const { logout } = useAuth();
   const router = useRouter();
@@ -116,6 +199,7 @@ export default function AccountPage() {
       <div className="space-y-6">
         <AccountPanel />
         <ContactForm />
+        <DeactivateAccount />
       </div>
     </RequireAuth>
   );
