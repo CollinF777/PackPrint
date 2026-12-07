@@ -42,6 +42,7 @@ export default function Header() {
           {user && <NavLink href="/orders">Orders</NavLink>}
           {/* Only admins even see this link. The page and API check the role again on their own. */}
           {user?.role === "admin" && <NavLink href="/sync">Sync</NavLink>}
+          {user?.role === "admin" && <NavLink href="/users">Users</NavLink>}
           <Link className="nav-cart" href="/cart">
             Cart <span className="count">{count}</span>
           </Link>
